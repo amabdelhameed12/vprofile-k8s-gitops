@@ -17,6 +17,6 @@ spec:
     spec:
       containers:
       - name: vproapp
-        image: ahmed17793/vprofileapp:latest
+        image: ahmed17793/vprofileapp:26
         ports:
         - containerPort: 8080

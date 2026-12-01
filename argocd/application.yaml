@@ -1,0 +1,20 @@
+# same settings as the vprofile-app I created from the argocd ui
+# kubectl apply -n argocd -f argocd/application.yaml
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: vprofile-app
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/amabdelhameed12/vprofile-k8s-gitops
+    targetRevision: HEAD
+    path: .
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: default
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true

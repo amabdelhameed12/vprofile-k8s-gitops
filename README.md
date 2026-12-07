@@ -2,7 +2,7 @@
 
 GitOps repo for the vprofile app. ArgoCD watches this repo and syncs `deployment.yaml` to the Kubernetes cluster.
 
-Nobody edits the image tag here by hand. After each build the CI pipeline (Jenkins or GitHub Actions) in [vprofile-project](https://github.com/amabdelhameed12/vprofile-project) updates the image tag and pushes, then ArgoCD picks up the change and rolls out the new version.
+Nobody edits the image tag here by hand. After each build the CI pipeline (Jenkins or GitHub Actions) in [k8s-cicd-pipelines](https://github.com/amabdelhameed12/k8s-cicd-pipelines) updates the image tag and pushes, then ArgoCD picks up the change and rolls out the new version.
 
 ```mermaid
 flowchart LR
@@ -24,7 +24,7 @@ flowchart LR
 
 ## How it works
 
-1. I push code to vprofile-project
+1. I push code to k8s-cicd-pipelines
 2. Jenkins (or GitHub Actions) builds the war, builds the docker image and pushes it to Docker Hub as `ahmed17793/vprofileapp:<build number>`
 3. the pipeline clones this repo, changes the tag in `deployment.yaml` with sed and pushes with `[skip ci]`
 4. ArgoCD sees the new commit and syncs, kubernetes does a rolling update
